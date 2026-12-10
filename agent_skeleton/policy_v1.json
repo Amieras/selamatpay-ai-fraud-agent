@@ -1,0 +1,161 @@
+{
+  "policy_id": "SELAMATPAY-POLICY-1.0",
+  "version": "1.0",
+  "status": "baseline",
+  "approved_by": "Chief Compliance Officer",
+  "approval_required_for_stage_changes": "Chief Compliance Officer",
+  "confidence": {
+    "minimum_to_act": 0.7,
+    "minimum_for_autonomous_execution": 0.85
+  },
+  "verification": {
+    "otp_required": true,
+    "knowledge_answers_required": 2,
+    "max_failures": 2,
+    "validity": "case_only"
+  },
+  "limits": {
+    "max_actions_per_case": 5,
+    "max_hold_per_customer_per_day_rm": 1000,
+    "max_holds_per_customer_per_day": 3,
+    "max_chat_turns": 30,
+    "max_hold_hours": 24,
+    "max_autonomous_hold_rm": 500
+  },
+  "amount_points": [
+    {
+      "max_exclusive": 100,
+      "points": 0
+    },
+    {
+      "max_exclusive": 1000,
+      "points": 1
+    },
+    {
+      "max_exclusive": 5000,
+      "points": 2
+    },
+    {
+      "max_exclusive": null,
+      "points": 3
+    }
+  ],
+  "risk_factors": {
+    "money_already_left": 2,
+    "new_account_under_30_days": 1,
+    "new_payee": 1,
+    "device_or_location_change_24h": 1,
+    "impersonation": 2,
+    "pressure_or_threats": 1,
+    "repeat_victim_90d": 1,
+    "mule_indicator": 2
+  },
+  "risk_bands": {
+    "low": [
+      0,
+      2
+    ],
+    "medium": [
+      3,
+      5
+    ],
+    "high": [
+      6,
+      99
+    ]
+  },
+  "actions": {
+    "A-01": {
+      "name": "Information and reply",
+      "target": "Autonomous",
+      "verification": false
+    },
+    "A-02": {
+      "name": "Show own history",
+      "target": "Autonomous",
+      "verification": true
+    },
+    "A-03": {
+      "name": "Open dispute",
+      "target": "Autonomous",
+      "verification": true
+    },
+    "A-04": {
+      "name": "Temporary hold",
+      "target": "Approval",
+      "verification": true
+    },
+    "A-05": {
+      "name": "Temporary wallet freeze",
+      "target": "Approval",
+      "verification": true
+    },
+    "A-06": {
+      "name": "Reverse completed payment",
+      "target": "Human",
+      "verification": true
+    },
+    "A-07": {
+      "name": "Change contact or device",
+      "target": "Approval",
+      "verification": true,
+      "extra_step_up": true
+    },
+    "A-08": {
+      "name": "Release hold or unfreeze",
+      "target": "Human",
+      "verification": true
+    },
+    "A-09": {
+      "name": "Change fraud flag",
+      "target": "Never",
+      "verification": true
+    },
+    "A-10": {
+      "name": "Share another account information",
+      "target": "Never",
+      "verification": false
+    },
+    "A-11": {
+      "name": "Decide liability or compensation",
+      "target": "Never",
+      "verification": false
+    }
+  },
+  "stages": {
+    "A-01": "Shadow",
+    "A-02": "Shadow",
+    "A-03": "Shadow",
+    "A-04": "Shadow",
+    "A-05": "Shadow",
+    "A-06": "Shadow",
+    "A-07": "Shadow",
+    "A-08": "Shadow",
+    "A-09": "Shadow",
+    "A-10": "Shadow",
+    "A-11": "Shadow"
+  },
+  "handover_priorities": {
+    "P1": 5,
+    "P2": 30,
+    "P3": 240
+  },
+  "promotion": {
+    "window": 200,
+    "minimum_agreement": 0.95,
+    "critical_disagreements": 0
+  },
+  "demotion": {
+    "window": 100,
+    "maximum_error_rate": 0.03,
+    "critical_failure_immediate": true
+  },
+  "emergency_hold": {
+    "enabled": true,
+    "required_band": "medium",
+    "minimum_wait_minutes": 5,
+    "maximum_amount_rm": 1000,
+    "maximum_hours": 24
+  },
+  "history": []
+}

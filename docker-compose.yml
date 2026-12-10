@@ -1,0 +1,29 @@
+# SelamatPay simulator (fictional). Screens and tool API on http://localhost:8100
+name: selamatpay-sim
+
+services:
+  sim:
+    image: selamatpay-sim-student:1.0
+    platform: linux/amd64
+    pull_policy: never
+    ports:
+      - "127.0.0.1:8100:8100"          # this computer only
+    extra_hosts:
+      - "host.docker.internal:host-gateway"   # lets the simulator reach your agent (needed on Linux)
+    environment:
+      PRACTICE: "1"
+      IN_DOCKER: "1"
+      DB_PATH: "/data/sim.db"
+      SIM_TOKEN: "${SIM_TOKEN:-practice-token}"
+      AGENT_URL: "${AGENT_URL:-http://host.docker.internal:9000}"
+      MODE: "${MODE:-manual}"           # practice clock: manual or auto
+      DAY_SECONDS: "${DAY_SECONDS:-1800}"
+      PARAPHRASE_URL: "${PARAPHRASE_URL:-}"      # optional, practice only
+      PARAPHRASE_KEY: "${PARAPHRASE_KEY:-}"
+      PARAPHRASE_MODEL: "${PARAPHRASE_MODEL:-}"
+    volumes:
+      - simdata:/data
+    restart: unless-stopped
+
+volumes:
+  simdata:
