@@ -1,31 +1,11 @@
-__pycache__/
-*.pyc
 .env
-audit*.jsonl
-results_*.json
-results/
-selamatpay-sim-image.tar
-
-# Lecturer-provided simulator files
-simulator_app.js
-simulator_home.html
-selamatpay-sim-image.tar
-
-# Local editor settings (optional)
-
-# Python test and cache files
+.venv/
+venv/
+__pycache__/
+*.py[cod]
 .pytest_cache/
-*.backup
-*.bak
-
-# Local database and logs
-*.db
+.DS_Store
+audit*.jsonl
 *.log
-
-# Lecturer-provided starter files
-baseline_agent.py
-run_cases.py
-system_start.command
-system_start.bat
-capstone4_user_requirements.docx
-GRADING_CRITERIA_STUDENT.md
+results/
+results_*.json

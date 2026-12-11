@@ -9,10 +9,7 @@ def complete(system,messages,timeout=20):
     try:
         from openai import OpenAI
         client=OpenAI(api_key=key,timeout=timeout)
-        response=client.chat.completions.create(
-            model=MODEL_VERSION,
-            messages=[{"role": "system", "content": system}, *messages]
-        )
+        response=client.chat.completions.create(model=MODEL_VERSION,messages=[{"role":"system","content":system},*messages],temperature=0.1)
         text=response.choices[0].message.content or ""
         usage=response.usage
         return text,{"input_tokens":getattr(usage,"prompt_tokens",0) or 0,"output_tokens":getattr(usage,"completion_tokens",0) or 0}
